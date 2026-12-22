@@ -1,0 +1,5 @@
+# drake-cfg-viper/ssh-config-csv
+*.log
+dist/
+*.tar.gz
+.env
