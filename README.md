@@ -1,0 +1,1 @@
+Finds SSH config files matching a directory glob, checks for duplicate host names, and emits sorted CSV. Color is disabled with `NO_COLOR`.
