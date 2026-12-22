@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+pattern=${1:-$HOME/.ssh/config*}
+for file in $pattern; do
+  [ -f "$file" ] || continue
+  awk '/^[[:space:]]*Host[[:space:]]+/ {print $2 "," FILENAME}' "$file"
+done | sort -t, -k1,1 | awk -F, 'BEGIN{print "host,file"} $1==last{print $1 "," $2} {last=$1}'
